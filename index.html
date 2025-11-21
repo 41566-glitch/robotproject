@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+
+
+
+.stage {
+top: 150px;
+font-size: 40px;
+text-align: center;
+left: 0px;
+top: 0px;
+width: 100%;
+min-height: 100vh;
+background-image: url('image0.jpg');
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+border-style: solid;
+border-width: 5px;
+border-color: black;
+overflow: hidden;
+margin-left: auto;
+margin-right: auto;
+}
+
+.wholebody {
+
+/* To hide uncomment this*/
+/* background: #ddd; */
+
+margin-left: 10px;
+margin-top: -20px;
+width: 240px;
+height: 400px;
+margin-top: 160px;
+
+animation: geeks 5s;
+}
+
+@keyframes geeks {
+0% {
+margin-left: 0%;
+}
+6.3% {
+margin-left: -40%;
+}
+7.2% {
+margin-left: -60%;
+}
+13.42% {
+margin-left: 80%;
+} 
+23.82% {
+margin-right: 35%;
+} 
+25.06% {
+margin-right: 35%;
+} 
+
+42.30% {
+margin-right: 35%;
+}
+48.36% {
+margin-right: -35;
+}
+
+100% {
+margin-left: 35%;
+}
+
+}
+
+@keyframes geeksrightarm {
+  0% {
+    transform: rotate(30deg);
+    transform-origin: 0% 0%;
+  }
+  50% {
+    transform: rotate(180deg);
+    transform-origin: 0% 0%;
+  }
+  100% {
+    transform: rotate(0deg);
+    transform-origin: 0% 0%;
+  }
+}
+.head {
+  background: white;
+  width: 50%;
+  height: 60px;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+  position: relative; /* allow absolutely-positioned hair inside */
+  overflow: visible;
+}
+
+.hair {
+  position: absolute;
+  top: -18px; /* sit above the top of the head */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 34px;
+  background: #222; /* hair color */
+  border-radius: 40px 40px 0 0;
+  box-shadow: inset 0 -6px 0 rgba(0,0,0,0.15);
+}
+
+/* Eyes inside the head */
+.eye {
+  position: absolute;
+  top: 18px;
+  width: 14%;
+  height: 24px;
+  background: #fff;
+  border: 3px solid #111;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.eye.left { left: 22%; }
+.eye.right { right: 22%; }
+.pupil {
+  width: 40%;
+  height: 40%;
+  background: #000;
+  border-radius: 50%;
+}
+.body {
+background: rgb(223, 201, 6);
+width: 50%;
+height: 130px;
+margin-left: auto;
+margin-right: auto;
+border-radius: 10%;
+position: relative;
+}
+
+.leg1, .leg2 {
+background: black;
+width: 20%;
+height: 100px;
+position: absolute;
+bottom: -95px;
+border-radius: 15px;
+}
+
+.shoe1, .shoe2 {
+  background: rgb(255, 252, 252);
+width: 25%;
+height: 10px;
+position: absolute;
+bottom: -100px;
+border-radius: 15px;
+}
+
+/* Arms: positioned relative to .body (which is already position: relative) */
+.lefthand, .righthand {
+  background-color: rgb(224, 168, 94);
+  width: 20%;
+  height: 80px;
+  position: absolute; /* position inside .body */
+  top: 20px; /* vertically align inside the body */
+  border-radius: 12px;
+}
+
+.lefthand {
+  left: 4%; /* pull the left arm into the left side of the body */
+  transform: rotate(-90deg); /* start angled up-left (outward) */
+  transform-origin: right top; /* rotate around the shoulder */
+  /* swing continuously, and also run a one-time raise at 6s for 3s to -160deg */
+  animation: arm-left-swing 2s ease-in-out infinite, arm-left-raise 3s ease 1 forwards 6s;
+}
+
+.righthand {
+  right: 4%; /* pull the right arm into the right side of the body */
+  transform: rotate(90deg); /* start angled up-right (outward) */
+  transform-origin: left top; /* rotate around the shoulder */
+  /* swing continuously, and also run a one-time raise at 6s for 3s to 160deg */
+  animation: arm-right-swing 2s ease-in-out infinite, arm-right-raise 3s ease 1 forwards 6s;
+}
+
+/* Synchronized swings: each arm rotates 45deg toward/away from center */
+@keyframes arm-left-swing {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(135deg); }
+  41% { transform: rotate(0deg); }
+   47% { transform: rotate(-135deg); }
+  100% { transform: rotate(90deg); }
+}
+
+@keyframes arm-right-swing {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(-135deg); }
+  41% { transform: rotate(0deg); }
+  47% { transform: rotate(-135deg); }
+  100% { transform: rotate(-90deg); }
+}
+
+/* One-time raises: start at 6s (animation-delay) and run for 3s, then hold final angle */
+@keyframes arm-left-raise {
+  0% { transform: rotate(-90deg); }
+  100% { transform: rotate(-160deg); }
+}
+
+@keyframes arm-right-raise {
+  0% { transform: rotate(90deg); }
+  100% { transform: rotate(160deg); }
+}
+
+
+
+.leg1 {
+left: 25%;
+}
+
+.leg2 {
+right: 25%;
+}
+
+.shoe1 {
+left: 20%;
+}
+
+.shoe2 {
+right: 20%;
+}
+
+
+
+
+
+</style>
+</head>
+<body>
+
+  
+<div class="stage">
+<video width="320" height="240" controls onloadeddata="true" autoplay>
+  <source src="Robot.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
+<div class="wholebody">
+  <div class="head">
+    <div class="hair"></div>
+    <div class="eye left"><div class="pupil"></div></div>
+    <div class="eye right"><div class="pupil"></div></div>
+  </div>
+<div class="body">
+<div class="leg1"></div>
+<div class="leg2"></div>
+<div class="shoe1"></div>
+<div class="shoe2"></div>
+<div class="righthand"></div>
+<div class="lefthand"></div>
+</div>
+</div>
+</div>
+
+</body>
+
+</html>
